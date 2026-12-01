@@ -64,13 +64,16 @@
     "detective-vue2": "^3.0.1",
     "module-definition": "^7.0.0",
     "node-source-walk": "^8.0.0",
-    "postcss": "^8.5.25",
+    "postcss": "^8.5.34",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@babel/parser": "^7.29.8",
-    "@vitest/coverage-v8": "^4.1.10",
-    "vitest": "^4.1.10",
+    "@babel/parser": "^7.29.15",
+    "@vitest/coverage-v8": "^4.1.12",
+    "vitest": "^4.1.12",
     "xo": "^2.0.2"
+  },
+  "allowScripts": {
+    "unrs-resolver@1.11.1": true
   }
 }
