@@ -57,6 +57,11 @@ describe('paperwork', () => {
     expect(result).toContain('./b');
   });
 
+  it('handles mts and cts files as typescript', () => {
+    expect(precinct.paperwork(fixturePath('typescript.mts'))).toStrictEqual(['./b.mts']);
+    expect(precinct.paperwork(fixturePath('typescript.cts'))).toStrictEqual(['./b.cts']);
+  });
+
   it('passes detective configuration to the underlying detective', () => {
     const fixture = fixturePath('amdLazy.js');
     const withLazy = precinct.paperwork(fixture);

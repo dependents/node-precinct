@@ -116,6 +116,9 @@ function paperwork(filename, options = {}) {
   } else if (extension === '.cjs') {
     debug('paperwork: converting .cjs into the commonjs type');
     type = 'commonjs';
+  } else if (['.mts', '.cts'].includes(extension)) {
+    debug('paperwork: converting .mts/.cts into the ts type');
+    type = 'ts';
   // We need to sniff the JS module to find its type, not by extension.
   // Other possible types pass through normally
   } else if (!['.js', '.jsx'].includes(extension)) {
