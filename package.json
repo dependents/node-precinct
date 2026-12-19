@@ -64,11 +64,11 @@
     "detective-vue2": "^3.0.1",
     "module-definition": "^7.0.0",
     "node-source-walk": "^8.0.0",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@babel/parser": "^7.29.15",
+    "@babel/parser": "^7.29.21",
     "@vitest/coverage-v8": "^4.1.12",
     "vitest": "^4.1.12",
     "xo": "^2.0.2"
