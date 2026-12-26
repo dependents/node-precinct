@@ -44,6 +44,18 @@ describe('paperwork', () => {
     expect(result).toStrictEqual([]);
   });
 
+  it.each([
+    ['foo.css', '@import "util";'],
+    ['foo.less', '@import "util";'],
+    ['foo.sass', '@import util'],
+    ['foo.scss', '@use "util";'],
+    ['foo.styl', '@import "util"']
+  ])('keeps %s imports named like a core module if options.includeCore is false', (filename, content) => {
+    const fileSystem = { readFileSync: () => content };
+    const result = precinct.paperwork(filename, { includeCore: false, fileSystem });
+    expect(result).toStrictEqual(['util']);
+  });
+
   it('does not filter out core modules by default', () => {
     const fixture = fixturePath('coreModules.js');
     const result = precinct.paperwork(fixture);

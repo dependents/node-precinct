@@ -17,6 +17,8 @@ import detectiveVue from 'detective-vue2';
 
 const debug = debuglog('precinct');
 
+const stylesheetTypes = new Set(['css', 'less', 'sass', 'scss', 'stylus']);
+
 /**
  * @typedef {Record<string, unknown> & {
  *   type?: string,
@@ -134,7 +136,8 @@ function paperwork(filename, options = {}) {
   debug('paperwork: invoking precinct');
   const dependencies = precinct(content, options);
 
-  if (!options.includeCore) {
+  // Stylesheets can't import core modules: `@use "util"` is a local file
+  if (!options.includeCore && !stylesheetTypes.has(options.type)) {
     return dependencies.filter(dependency => {
       if (dependency.startsWith('node:')) return false;
 
